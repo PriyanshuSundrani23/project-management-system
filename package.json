@@ -1,0 +1,20 @@
+{
+  "name": "project-management-system",
+  "version": "1.0.0",
+  "description": "Project management application",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "backend",
+    "learning",
+    "course"
+  ],
+  "author": "Priyanshu Sundrani",
+  "license": "ISC",
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}
