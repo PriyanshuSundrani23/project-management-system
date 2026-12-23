@@ -1,5 +1,5 @@
 import mongoose, {Schema, schema} from "mongoose";
-
+import bcrypt from "bcrypt"
 const userSchema = new Schema(
     {
         avatar: {
@@ -55,4 +55,11 @@ const userSchema = new Schema(
     },
 );
 
-export const user = mongoose.model("User", userSchema)
+userSchema.pre("save", async function name(next) {
+    if(!this.isModified("password")) return next();
+
+    this.password = await bcrypt.hash(this.password, 10);
+    next();
+})
+
+export const user = mongoose.model("User", userSchema);
